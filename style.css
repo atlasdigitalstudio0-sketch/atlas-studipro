@@ -338,3 +338,131 @@ footer {
   }
 
 }
+
+/* =========================
+   PORTFOLIO SECTION
+========================= */
+
+.portfolio-section {
+    padding: 110px 8%;
+    background: #080f1e;
+    color: #ffffff;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.section-tag {
+    color: #60a5fa;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 18px 0;
+}
+
+.section-heading p {
+    color: #aab5c7;
+    line-height: 1.8;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.portfolio-card {
+    background: #111c30;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-8px);
+    border-color: #60a5fa;
+}
+
+.portfolio-image {
+    min-height: 260px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.portfolio-image span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #dbeafe;
+}
+
+.portfolio-image h3 {
+    font-size: 34px;
+    line-height: 1.1;
+}
+
+.corporate {
+    background: linear-gradient(135deg, #123b68, #2563eb);
+}
+
+.ecommerce {
+    background: linear-gradient(135deg, #174b45, #0f766e);
+}
+
+.landing {
+    background: linear-gradient(135deg, #48316f, #7c3aed);
+}
+
+.portfolio-info {
+    padding: 25px;
+}
+
+.portfolio-info h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.portfolio-info p {
+    color: #aab5c7;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.project-type {
+    color: #60a5fa;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 900px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .portfolio-section {
+        padding: 75px 6%;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-image {
+        min-height: 220px;
+    }
+}
