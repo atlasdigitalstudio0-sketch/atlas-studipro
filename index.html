@@ -611,22 +611,37 @@ Get Started
 
   <!-- Connect JavaScript -->
 
-  <script src="script.js"></script>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 
-document.getElementById("contactForm").addEventListener("submit", function(event) {
+const SUPABASE_URL = "ecsnsyklafkxreyfokdd";
+
+const SUPABASE_KEY = "sb_publishable_eabZQGISjNvgm_HljdUhmw_1Ng8zSFH";
+
+const db = supabase.createClient(
+
+    SUPABASE_URL,
+
+    SUPABASE_KEY
+
+);
+
+document.getElementById("contactForm")
+
+.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    const name = document.getElementById("contactName").value;
+    const name = document.getElementById("contactName").value.trim();
 
-    const email = document.getElementById("contactEmail").value;
+    const email = document.getElementById("contactEmail").value.trim();
 
     const service = document.getElementById("contactService").value;
 
-    const details = document.getElementById("contactMessage").value;
+    const details = document.getElementById("contactMessage").value.trim();
 
     const message =
 
@@ -647,6 +662,36 @@ document.getElementById("contactForm").addEventListener("submit", function(event
         encodeURIComponent(message);
 
     window.open(whatsappURL, "_blank");
+
+    const { error } = await db
+
+        .from("customer_inquiries")
+
+        .insert([{
+
+            full_name: name,
+
+            email: email,
+
+            service: service,
+
+            project_details: details
+
+        }]);
+
+    if (error) {
+
+        alert("Your WhatsApp message is ready, but saving your enquiry failed. Please contact us directly.");
+
+        console.error(error);
+
+    } else {
+
+        alert("Thank you! Your enquiry has been saved successfully.");
+
+        document.getElementById("contactForm").reset();
+
+    }
 
 });
 
