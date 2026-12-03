@@ -445,25 +445,121 @@ Get Started
 
     </section>
 
-    <!-- Contact -->
 
-    <section class="contact" id="contact">
 
-      <h2>Ready to Build Your Website?</h2>
+<!-- CONTACT SECTION -->
 
-      <p>
+<section id="contact" class="contact-section">
 
-        Let's turn your ideas into something extraordinary.
+    <div class="contact-container">
 
-      </p>
+        <div class="contact-info">
 
-      <a href="mailto:hello@atlasstudiopro.com" class="btn">
+            <span class="contact-label">GET IN TOUCH</span>
 
-        Contact Us →
+            <h2>Let's Build Something
 
-      </a>
+                <span>Great Together.</span>
 
-    </section>
+            </h2>
+
+            <p>
+
+                Have a project in mind? Let's discuss how
+
+                we can help your business grow with a
+
+                professional website.
+
+            </p>
+
+            <div class="contact-detail">
+
+                <strong>WhatsApp</strong>
+
+                <a href="https://wa.me/60187026055" target="_blank">
+
+                    +60 18-702 6055
+
+                </a>
+
+            </div>
+
+            <div class="contact-detail">
+
+                <strong>Service Areas</strong>
+
+                <span>Malaysia & International</span>
+
+            </div>
+
+            <a class="contact-whatsapp"
+
+               href="https://wa.me/60187026055?text=Hi%20ATLAS%20STUDIOPRO!%20I%20would%20like%20to%20discuss%20a%20website%20project."
+
+               target="_blank">
+
+                Chat With Us on WhatsApp →
+
+            </a>
+
+        </div>
+
+        <div class="contact-form-box">
+
+            <h3>Tell Us About Your Project</h3>
+
+            <p>Share a few details and let's get started.</p>
+
+            <form id="contactForm">
+
+                <label for="contactName">Your Name</label>
+
+                <input type="text" id="contactName"
+
+                       placeholder="Enter your name" required>
+
+                <label for="contactEmail">Email Address</label>
+
+                <input type="email" id="contactEmail"
+
+                       placeholder="you@example.com" required>
+
+                <label for="contactService">Service Interested In</label>
+
+                <select id="contactService" required>
+
+                    <option value="">Choose a service</option>
+
+                    <option>Starter Website</option>
+
+                    <option>Business Website</option>
+
+                    <option>Landing Page</option>
+
+                    <option>Custom Project</option>
+
+                </select>
+
+                <label for="contactMessage">Project Details</label>
+
+                <textarea id="contactMessage"
+
+                          placeholder="Tell us about your project..."
+
+                          rows="4" required></textarea>
+
+                <button type="submit">Send Enquiry →</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- END CONTACT SECTION -->
 
   </main>
 
@@ -479,6 +575,44 @@ Get Started
 
   <script src="script.js"></script>
 
+
+<script>
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("contactName").value;
+
+    const email = document.getElementById("contactEmail").value;
+
+    const service = document.getElementById("contactService").value;
+
+    const details = document.getElementById("contactMessage").value;
+
+    const message =
+
+        "Hi ATLAS STUDIOPRO! I have a new project enquiry.\n\n" +
+
+        "Name: " + name + "\n" +
+
+        "Email: " + email + "\n" +
+
+        "Service: " + service + "\n" +
+
+        "Project Details: " + details;
+
+    const whatsappURL =
+
+        "https://wa.me/60187026055?text=" +
+
+        encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+});
+
+</script>
 </body>
 
 </html>
