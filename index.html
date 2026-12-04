@@ -613,117 +613,103 @@ Get Started
 
 
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-
 
 <script type="module">
 
-import { createClient } from
+<script>
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDfkWE3IMem0QVk7MdVOw1ngfNthFuBcBEA9O3YzWxj6YI58nPoa5v9K5K8BRRWwTk/exec";
 
-'https://esm.sh/@supabase/supabase-js@2';
+const contactForm = document.getElementById("contactForm");
 
-const SUPABASE_URL = "https://ecsnsyklafkxreyfokdd.supabase.co";
-
-const SUPABASE_KEY = "sb_publishable_eabZQGISjNvgm_HljdUhmw_1Ng8zSFH";
-
-const db = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const form = document.getElementById("contactForm");
-
-form.addEventListener("submit", async function(event) {
-
+if (contactForm) {
+  contactForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const button = form.querySelector('button[type="submit"]');
-
-    button.disabled = true;
-
-    button.textContent = "Sending...";
+    const button = contactForm.querySelector('button[type="submit"]');
 
     const name = document.getElementById("contactName").value.trim();
-
     const email = document.getElementById("contactEmail").value.trim();
-
     const service = document.getElementById("contactService").value;
-
     const details = document.getElementById("contactMessage").value.trim();
 
-    const message =
+    if (!name || !email || !service || !details) {
+      alert("Please complete all required fields.");
+      return;
+    }
 
-        "Hi ATLAS STUDIOPRO! I have a new project enquiry.\n\n" +
+    const customerData = {
+      name: name,
+      email: email,
+      whatsapp: "",
+      service: service,
+      budget: "",
+      details: details
+    };
 
-        "Name: " + name + "\n" +
-
-        "Email: " + email + "\n" +
-
-        "Service: " + service + "\n" +
-
-        "Project Details: " + details;
+    const whatsappMessage =
+      "Hi ATLAS STUDIOPRO! I have a new project enquiry.\n\n" +
+      "Name: " + name + "\n" +
+      "Email: " + email + "\n" +
+      "Service: " + service + "\n" +
+      "Project Details: " + details;
 
     const whatsappURL =
+      "https://wa.me/60187026055?text=" +
+      encodeURIComponent(whatsappMessage);
 
-        "https://wa.me/60187026055?text=" +
+    const originalText = button.textContent;
 
-        encodeURIComponent(message);
+    button.disabled = true;
+    button.textContent = "Sending...";
 
-    // Open WhatsApp directly from the user's button action
-
+    // Open WhatsApp from the user's submit action
     const whatsappWindow = window.open("about:blank", "_blank");
 
     try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(customerData)
+      });
 
-        const { error } = await db
+      if (whatsappWindow) {
+        whatsappWindow.location.href = whatsappURL;
+      } else {
+        window.location.href = whatsappURL;
+      }
 
-            .from("customer_inquiries")
+      alert(
+        "Your enquiry has been submitted. " +
+        "Please check WhatsApp to complete your enquiry."
+      );
 
-            .insert([{
-
-                full_name: name,
-
-                email: email,
-
-                service: service,
-
-                project_details: details
-
-            }]);
-
-        if (error) throw error;
-
-        if (whatsappWindow) {
-
-            whatsappWindow.location.href = whatsappURL;
-
-        }
-
-        alert("Your enquiry has been saved successfully!");
-
-        form.reset();
+      contactForm.reset();
 
     } catch (error) {
+      console.error("Submission error:", error);
 
-        console.error("Supabase error:", error);
+      if (whatsappWindow) {
+        whatsappWindow.location.href = whatsappURL;
+      } else {
+        window.location.href = whatsappURL;
+      }
 
-        if (whatsappWindow) {
-
-            whatsappWindow.location.href = whatsappURL;
-
-        }
-
-        alert("Your enquiry could not be saved. Please contact us directly on WhatsApp.");
+      alert(
+        "We could not confirm your database submission. " +
+        "Please contact us through WhatsApp."
+      );
 
     } finally {
-
-        button.disabled = false;
-
-        button.textContent = "Send Enquiry →";
-
+      button.disabled = false;
+      button.textContent = originalText;
     }
-
-});
-
+  });
+}
 </script>
+
 </body>
 
 </html>
